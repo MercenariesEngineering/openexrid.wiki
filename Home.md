@@ -13,3 +13,5 @@ The deep part is composed of :
 * The half colors deep slices ("R", "G", "B")
 * An uint32 id deep slice ("Id")
 * Optional AOVs color slices (like "Specular.R", "Specular.G", "Specular.B") for futur use.
+
+Each pixel contains a deep fragment per object. The "Id" slice stores the object id in the EXRNames array.
