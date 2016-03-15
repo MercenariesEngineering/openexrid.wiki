@@ -6,7 +6,7 @@ The EXR/Id file is an EXR 2.0 with a single deep part.
 
 The EXR header must contain the following attributes : 
 * "EXRIdVersion" integer, must be 1
-* "EXRNames" string, a concatenated string of the object names compressed using zlib.
+* "EXRIdNames" string, a concatenated string of the object names compressed using zlib.
 
 The deep part is composed of : 
 * An alpha half deep slice ("A")
