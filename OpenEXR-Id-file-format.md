@@ -1,4 +1,4 @@
-The EXR/Id file is a regular deep EXR 2.0. 
+The EXR/Id file is an EXR 2.0 file using deep slices. 
 
 The EXR header must contain the following attributes : 
 * "EXRIdVersion" integer, must be 1
