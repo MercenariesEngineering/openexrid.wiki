@@ -14,4 +14,4 @@ Each pixel contains a deep fragment per object. The "Id" slice stores the object
 
 ## Compatibility with OpenEXR
 
-This file is not directly readable through the OpenEXR::RgbaInputFile interface. The OpenEXR library thinks OpenEXR/Id files are deep images and fails to composite it. We will propose a patch for OpenEXR to composite the OpenEXR/Id images, as it is done for deep images. The applications recompiled with this patch will be able to display OpenEXR/Id files through the OpenEXR::RgbaInputFile interface.
+This file is not directly readable through the OpenEXR::RgbaInputFile interface. The OpenEXR library thinks OpenEXR/Id files are deep images and fails to composite them. We will propose a patch for OpenEXR to composite the OpenEXR/Id images, as it is done for deep images. The applications recompiled with this patch will be able to display OpenEXR/Id files through the OpenEXR::RgbaInputFile interface.
