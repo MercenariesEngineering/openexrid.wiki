@@ -9,4 +9,5 @@ The deep part is composed of :
 * Optional half color deep slices ("R", "G", "B")
 * A mandatory uint32 id deep slice ("Id")
 * Optional AOVs color slices (like "Specular.R", "Specular.G", "Specular.B") for futur use. They are not used right now by the OpenFX plug-in, but the idea is to propose to merge an AOV list directly from the plug-in.
-Each pixel contains a deep fragment per object. The "Id" slice stores the object id in the EXRIdNames array.
+
+Each pixel contains a deep fragment per object. The "Id" slice stores the object id in the string array stored in the EXRIdNames attribute.
