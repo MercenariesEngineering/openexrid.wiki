@@ -1,3 +1,23 @@
 The project is in a beta phase. The exrid file format should not change any more before the version 1.0.
 
+## OpenEXR Id file format
+
+The EXR/Id file is an EXR 2.0 file using deep slices. 
+
+The EXR header must contain the following attributes : 
+* "EXRIdVersion" integer, must be 1
+* "EXRIdNames" string, the string array (C strings concatenated with their ending \0) of the object names compressed using zlib deflate.
+
+The deep part is composed of : 
+* A mandatory alpha half deep slice ("A")
+* Optional half color deep slices ("R", "G", "B"). If not present, the plug-in generates only masks.
+* A mandatory uint32 id deep slice ("Id")
+* Optional AOVs color slices (like "Specular.R", "Specular.G", "Specular.B") for futur use. They are not used right now by the OpenFX plug-in, but the idea is to propose to merge an AOV list directly from the plug-in.
+
+Each pixel contains a deep fragment per object. The "Id" slice stores the object id in the string array stored in the EXRIdNames attribute.
+
+## Compatibility with OpenEXR
+
+This file is not directly readable through the OpenEXR::RgbaInputFile interface. The OpenEXR library thinks OpenEXR/Id files are deep images and fails to composite them. We will propose a patch for OpenEXR to composite the OpenEXR/Id images, as it is done for the deep images. The applications recompiled with this patch will be able to display OpenEXR/Id files through the OpenEXR::RgbaInputFile interface.
+
 [OpenEXR Id file format](OpenEXR Id file format)
