@@ -6,7 +6,7 @@ The EXR header must contain the following attributes :
 
 The deep part is composed of : 
 * A mandatory alpha half deep slice ("A")
-* Optional half color deep slices ("R", "G", "B")
+* Optional half color deep slices ("R", "G", "B"). If not present, the plug-in generates only masks.
 * A mandatory uint32 id deep slice ("Id")
 * Optional AOVs color slices (like "Specular.R", "Specular.G", "Specular.B") for futur use. They are not used right now by the OpenFX plug-in, but the idea is to propose to merge an AOV list directly from the plug-in.
 
