@@ -1,3 +1,9 @@
+## How does it work
+
+In an OpenEXR/Id file, each pixel is a list of RGBA values per object. Each object has an id (uint32) which is an index in a table of strings. OpenEXR/Id uses the deep slice of OpenEXR 2.0 to store such lists.
+
+To reconstruct an image, the plug-in builds an automata with all the user regular expressions using RE2. The plug-in matches every object names against the automata. Then, for every pixel, the plug-in accumulates the samples of the matching ids.
+
 ## OpenEXR Id file format
 
 The project is in a beta phase. The EXR/Id file format should not change any more before the version 1.0.
