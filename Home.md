@@ -1,6 +1,8 @@
 The project is in a beta phase. The exrid file format should not change any more before the version 1.0.
 
-## There is room for improvement (help is welcome here)
+## There is room for improvement
+
+Help is welcome here :)
 
 * Propose a patch for OpenEXR (see above).
 * Make the OpenFX plug-in directly merge the AOVs.
