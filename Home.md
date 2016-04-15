@@ -30,7 +30,7 @@ Help is welcome here :)
 
 ## Naming convention
 
-It's up to the renderer to craft the string to assign at each Id. For exemple, Guerilla Render craft a Maya style full path without the ending shape, like "root|parent|transform".
+It's up to the renderer to craft the string to assign at each Id. For exemple, Guerilla Render crafts a Maya style full path without the ending shape, like "root|parent|transform".
 
 Thanks to the regexp, the user will be able to isolate any level of hierarchy :
 
