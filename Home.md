@@ -18,7 +18,7 @@ Each pixel contains a deep fragment per object. The "Id" slice stores the object
 
 ## Compatibility
 
-OpenEXR/Id has been successfully run on :+1: 
+OpenEXR/Id has been successfully tested on :
 * Nuke 7 windows
 * Nuke 8 windows & linux
 * Natron window & linux
