@@ -41,7 +41,7 @@ OpenEXR/Id files are not directly readable through the OpenEXR::RgbaInputFile in
 
 We will propose a patch for OpenEXR to composite the OpenEXR/Id images, as it is done for the deep images. The applications recompiled with this patch will be able to display OpenEXR/Id files through the OpenEXR::RgbaInputFile interface.
 
-## There is room for improvement
+## There is room for improvement (help is welcome here)
 
 * Propose a patch for OpenEXR (see above).
 * Make the OpenFX plug-in directly merge the AOVs.
