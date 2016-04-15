@@ -1,5 +1,3 @@
-The project is in a beta phase. The exrid file format should not change any more before the version 1.0.
-
 ## There is room for improvement
 
 Help is welcome here :)
@@ -12,6 +10,8 @@ Help is welcome here :)
 * Add compression schemes to the openexrid::Builder interface. It could be "minimal coverage" or "max objects per pixels" or both. Samples that can't be created in their own Id in the pixel would be averaged in a remaining Id, something like Id=0, Name="".
 
 ## OpenEXR Id file format
+
+The project is in a beta phase. The EXR/Id file format should not change any more before the version 1.0.
 
 The EXR/Id file is an EXR 2.0 file using deep slices. 
 
