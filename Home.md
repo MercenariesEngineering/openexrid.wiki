@@ -2,7 +2,7 @@
 
 Help is welcome here :)
 
-* Propose a patch for OpenEXR (see above).
+* Propose a patch for OpenEXR (see Compatibility with OpenEXR).
 * Make the OpenFX plug-in directly merge the AOVs.
 * Make a native Nuke reader plug-in to behave like other plug-ins.
 * Support the "%04d" frame tag style. Only # are supported right now.
