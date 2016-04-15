@@ -36,4 +36,4 @@ We will propose a patch for OpenEXR to composite the OpenEXR/Id images, as it is
 * Propose a patch for OpenEXR (see above)
 * Make the OpenFX plug-in directly merge the AOVs
 * Make a native Nuke reader plug-in
-* Modify the openexrid::Builder interface to add a sample with its weight. Progressive rendering engines can't tell the final sample value before the end.
+* Modify the openexrid::Builder interface to add a sample with its weight. The progressive pathtracers sample values need to be normalized at the end.
