@@ -1,15 +1,3 @@
-## There is room for improvement
-
-Help is welcome here :)
-
-* Propose a patch for OpenEXR (see Compatibility with OpenEXR).
-* Make the OpenFX plug-in directly merge the AOVs.
-* Make a native Nuke reader plug-in to behave like other Nuke readers.
-* Support the "%04d" frame tag style. Only # are supported right now.
-* Modify the openexrid::Builder interface to add a weight to the samples. The progressive/adaptive sample values need to be normalized at the end of the render.
-* Add compression schemes to the openexrid::Builder interface. It could be "minimal coverage" or "max objects per pixels" or both. The samples that can't be created in their own Id in the pixel would be averaged in a remaining Id, something like Id=0, Name="".
-* And for the craziest : study if it is possible to make a Nuke deep reader and keep the OpenEXR/Id raw data in the Nuke's data flow.
-
 ## OpenEXR Id file format
 
 The project is in a beta phase. The EXR/Id file format should not change any more before the version 1.0.
@@ -27,6 +15,18 @@ The deep part is composed of :
 * Optional AOVs color slices (like "Specular.R", "Specular.G", "Specular.B") for futur use. They are not used right now by the OpenFX plug-in, but the idea is to propose to merge an AOV list directly from the plug-in.
 
 Each pixel contains a deep fragment per object. The "Id" slice stores the object id in the string array stored in the EXRIdNames attribute.
+
+## There is room for improvement
+
+Help is welcome here :)
+
+* Propose a patch for OpenEXR (see Compatibility with OpenEXR).
+* Make the OpenFX plug-in directly merge the AOVs.
+* Make a native Nuke reader plug-in to behave like other Nuke readers.
+* Support the "%04d" frame tag style. Only # are supported right now.
+* Modify the openexrid::Builder interface to add a weight to the samples. The progressive/adaptive sample values need to be normalized at the end of the render.
+* Add compression schemes to the openexrid::Builder interface. It could be "minimal coverage" or "max objects per pixels" or both. The samples that can't be created in their own Id in the pixel would be averaged in a remaining Id, something like Id=0, Name="".
+* And for the craziest : study if it is possible to make a Nuke deep reader and keep the OpenEXR/Id raw data in the Nuke's data flow.
 
 ## Naming convention
 
