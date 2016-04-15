@@ -1,5 +1,14 @@
 The project is in a beta phase. The exrid file format should not change any more before the version 1.0.
 
+## There is room for improvement (help is welcome here)
+
+* Propose a patch for OpenEXR (see above).
+* Make the OpenFX plug-in directly merge the AOVs.
+* Make a native Nuke reader plug-in to behave like other plug-ins.
+* Support the "%04d" frame tag style. Only # are supported right now.
+* Modify the openexrid::Builder interface to add a sample with its weight. The progressive pathtracers sample values need to be normalized at the end of the render.
+* Add compression schemes to the openexrid::Builder interface. It could be "minimal coverage" or "max objects per pixels" or both. Samples that can't be created in their own Id in the pixel would be averaged in a remaining Id, something like Id=0, Name="".
+
 ## OpenEXR Id file format
 
 The EXR/Id file is an EXR 2.0 file using deep slices. 
@@ -40,12 +49,3 @@ Let us know if you run it on other platforms.
 OpenEXR/Id files are not directly readable through the OpenEXR::RgbaInputFile interface. The OpenEXR library thinks OpenEXR/Id files are deep images and fails to composite them. 
 
 We will propose a patch for OpenEXR to composite the OpenEXR/Id images, as it is done for the deep images. The applications recompiled with this patch will be able to display OpenEXR/Id files through the OpenEXR::RgbaInputFile interface.
-
-## There is room for improvement (help is welcome here)
-
-* Propose a patch for OpenEXR (see above).
-* Make the OpenFX plug-in directly merge the AOVs.
-* Make a native Nuke reader plug-in to behave like other plug-ins.
-* Support the "%04d" frame tag style. Only # are supported right now.
-* Modify the openexrid::Builder interface to add a sample with its weight. The progressive pathtracers sample values need to be normalized at the end of the render.
-* Add compression schemes to the openexrid::Builder interface. It could be "minimal coverage" or "max objects per pixels" or both. Samples that can't be created in their own Id in the pixel would be averaged in a remaining Id, something like Id=0, Name="".
