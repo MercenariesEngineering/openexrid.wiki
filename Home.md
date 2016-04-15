@@ -16,6 +16,16 @@ The deep part is composed of :
 
 Each pixel contains a deep fragment per object. The "Id" slice stores the object id in the string array stored in the EXRIdNames attribute.
 
+## Naming convention
+
+It's up to the renderer to craft the string to assign at each Id. For exemple, Guerilla Render craft a Maya style full path without the ending shape, like "root|parent|transform".
+
+Thanks to the regexp, the user will be able to isolate any level of hierarchy :
+
+* "$root"
+* "$root|parent"
+* "$root|parent|child"
+
 ## Compatibility
 
 OpenEXR/Id has been successfully tested on :
