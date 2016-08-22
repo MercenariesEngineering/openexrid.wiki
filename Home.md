@@ -11,6 +11,7 @@ The project is in a beta phase. The EXR/Id file format should not change any mor
 The EXR/Id file is an EXR 2.0 file using deep slices. 
 
 The EXR header must contain the following attributes : 
+* "DeepCompositingMode" string, must be "additive"
 * "EXRIdVersion" integer, must be 1
 * "EXRIdNames" string, the string array (C strings concatenated with their ending \0) of the object names compressed using zlib deflate.
 
