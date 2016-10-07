@@ -50,7 +50,8 @@ Thanks to the regexp, the user will be able to isolate any level of hierarchy :
 OpenEXR/Id has been successfully tested on :
 * Nuke 7 windows
 * Nuke 8 windows & linux
-* Natron window & linux
+* Natron windows & linux
+* Fusion Studio 8 windows
 
 Let us know if you run it on other platforms.
 
