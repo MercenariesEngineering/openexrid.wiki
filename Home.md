@@ -64,4 +64,4 @@ Let us know if you run it on other platforms.
 
 ~~OpenEXR/Id files are not directly readable through the OpenEXR::RgbaInputFile interface. The OpenEXR library thinks OpenEXR/Id files are deep images and fails to composite them.~~
 
-OpenEXR/Id 2 files are fully compatible with software able to read deep openexr images.
+OpenEXR/Id 2 files are now fully compatible with software able to read deep openexr images.
