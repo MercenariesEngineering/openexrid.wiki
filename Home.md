@@ -1,23 +1,27 @@
+## NEW, format version 2
+
+The file format is now in version 2. The files are standard EXR deep images with the R,G,B,A,Z. The extra Id channel is still the index in the name table.
+
 ## How does it work
 
-In an OpenEXR/Id file, each pixel is a list of RGBA values per object. Each object has an id (uint32) which is an index in a table of strings. OpenEXR/Id uses the deep slice of OpenEXR 2.0 to store such lists.
+In an OpenEXR/Id file, each pixel is a list of RGBAZ values per object. Each object has an id (uint32) which is an index in a table of strings. OpenEXR/Id uses the deep slice of OpenEXR 2.0 to store such lists.
 
 To reconstruct an image, the plug-in builds an automata with all the user regular expressions using RE2. The plug-in matches every object names against the automata. Then, for every pixel, the plug-in accumulates the samples of the matching ids.
 
 ## OpenEXR Id file format
 
-The project is in a beta phase. The EXR/Id file format should not change any more before the version 1.0.
+The EXR/Id file format is now in version 2. (EXRIdVersion = 2)
 
 The EXR/Id file is an EXR 2.0 file using deep slices. 
 
 The EXR header must contain the following attributes : 
-* "DeepCompositingMode" string, must be "additive"
-* "EXRIdVersion" integer, must be 1
+* "EXRIdVersion" (optional) integer, if present must be 2
 * "EXRIdNames" string, the string array (C strings concatenated with their ending \0) of the object names compressed using zlib deflate.
 
 The deep part is composed of : 
 * A mandatory alpha half deep slice ("A")
-* Optional half color deep slices ("R", "G", "B"). If not present, the plug-in generates only masks.
+* Optional deep slices ("R", "G", "B", etc..). If R,G or B is not present, the plug-in generates only masks.
+* A mandatory Z deep slice ("Z")
 * A mandatory uint32 id deep slice ("Id")
 * Optional AOVs color slices (like "Specular.R", "Specular.G", "Specular.B") for futur use. They are not used right now by the OpenFX plug-in, but the idea is to propose to merge an AOV list directly from the plug-in.
 
@@ -27,13 +31,13 @@ Each pixel contains a deep fragment per object. The "Id" slice stores the object
 
 Help is welcome here :)
 
-* Propose a patch for OpenEXR (see Compatibility with OpenEXR).
+~~* Propose a patch for OpenEXR (see Compatibility with OpenEXR).~~
 * Make the OpenFX plug-in directly merge the AOVs.
-* Make a native Nuke reader plug-in to behave like other Nuke readers.
-* Support the "%04d" frame tag style. Only # are supported right now.
+~~* Make a native Nuke reader plug-in to behave like other Nuke readers.~~
+* Support the "%04d" frame tag style. Only # are supported right now in the OFX plug-in.
 * Modify the openexrid::Builder interface to add a weight to the samples. The progressive/adaptive sample values need to be normalized at the end of the render.
 * Add compression schemes to the openexrid::Builder interface. It could be "minimal coverage" or "max objects per pixels" or both. The samples that can't be created in their own Id in the pixel would be averaged in a remaining Id, something like Id=0, Name="".
-* And for the craziest : study if it is possible to make a Nuke deep reader and keep the OpenEXR/Id raw data in the Nuke's data flow.
+~~* And for the craziest : study if it is possible to make a Nuke deep reader and keep the OpenEXR/Id raw data in the Nuke's data flow.~~
 
 ## Naming convention
 
