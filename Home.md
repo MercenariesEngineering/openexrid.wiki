@@ -31,13 +31,13 @@ Each pixel contains a deep fragment per object. The "Id" slice stores the object
 
 Help is welcome here :)
 
-~~* Propose a patch for OpenEXR (see Compatibility with OpenEXR).~~
+* ~~Propose a patch for OpenEXR (see Compatibility with OpenEXR).~~
 * Make the OpenFX plug-in directly merge the AOVs.
-~~* Make a native Nuke reader plug-in to behave like other Nuke readers.~~
+* ~~Make a native Nuke reader plug-in to behave like other Nuke readers.~~
 * Support the "%04d" frame tag style. Only # are supported right now in the OFX plug-in.
 * Modify the openexrid::Builder interface to add a weight to the samples. The progressive/adaptive sample values need to be normalized at the end of the render.
 * Add compression schemes to the openexrid::Builder interface. It could be "minimal coverage" or "max objects per pixels" or both. The samples that can't be created in their own Id in the pixel would be averaged in a remaining Id, something like Id=0, Name="".
-~~* And for the craziest : study if it is possible to make a Nuke deep reader and keep the OpenEXR/Id raw data in the Nuke's data flow.~~
+* ~~And for the craziest : study if it is possible to make a Nuke deep reader and keep the OpenEXR/Id raw data in the Nuke's data flow.~~
 
 ## Naming convention
 
@@ -54,6 +54,7 @@ Thanks to the regexp, the user will be able to isolate any level of hierarchy :
 OpenEXR/Id has been successfully tested on :
 * Nuke 7 windows
 * Nuke 8 windows & linux
+* Nuke 10 windows & linux
 * Natron windows & linux
 * Fusion Studio 8 windows
 
