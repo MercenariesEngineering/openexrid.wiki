@@ -51,7 +51,10 @@ Thanks to the regexp, the user will be able to isolate any level of hierarchy :
 
 ## Compatibility
 
-OpenEXR/Id has been successfully tested on :
+The deep node OpenEXR/Id has been successfully tested on :
+* Nuke 9,10,10.5 windows & linux
+
+OpenEXR/Id in OFX has been successfully tested on :
 * Nuke 7 windows
 * Nuke 8 windows & linux
 * Nuke 10 windows & linux
