@@ -1,6 +1,8 @@
-## NEW, format version 2
+## NEW, format version 3
 
-The file format is now in version 2. The files are standard EXR deep images with the R,G,B,A,Z. The extra Id channel is still the index in the name table.
+The names in the format v3 files are now stored in base64 to help compatibility with existing softwares like RV or Nuke.
+
+The file format is now in version 3. The files are standard EXR deep images with the R,G,B,A,Z. The extra Id channel is still the index in the name table.
 
 ## How does it work
 
@@ -17,7 +19,7 @@ The EXR/Id file is an EXR 2.0 file using deep slices.
 The EXR header must contain the following attributes : 
 * "EXRIdVersion" (optional) integer, if present must be 2 or 3
 * "EXRIdNames" string, in version 2 : the string array (C strings concatenated with their ending \0) of the object names compressed using zlib deflate.
-* "EXRIdNames" string, in version 3 : a base64 string (C strings concatenated with a return carriage character "\n") of the object names compressed using zlib deflate.
+* "EXRIdNames" string, in version 3 : a string composed of the names concatenated with a return carriage character "\n", compressed using zlib deflate and then encoded in base64.
 
 The deep part is composed of : 
 * A mandatory alpha half deep slice ("A")
