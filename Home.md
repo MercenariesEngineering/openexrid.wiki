@@ -10,13 +10,15 @@ To reconstruct an image, the plug-in builds an automata with all the user regula
 
 ## OpenEXR Id file format
 
-The EXR/Id file format is now in version 2. (EXRIdVersion = 2)
+The EXR/Id file format is now in version 3. (EXRIdVersion = 3)
 
 The EXR/Id file is an EXR 2.0 file using deep slices. 
 
 The EXR header must contain the following attributes : 
-* "EXRIdVersion" (optional) integer, if present must be 2
-* "EXRIdNames" string, the string array (C strings concatenated with their ending \0) of the object names compressed using zlib deflate.
+* "EXRIdVersion" (optional) integer, if present must be 2 or 3
+* "EXRIdNames" string
+** Version 2 : the string array (C strings concatenated with their ending \0) of the object names compressed using zlib deflate.
+** Version 3 : a base64 string (C strings concatenated with a return return carriage character "\n") of the object names compressed using zlib deflate.
 
 The deep part is composed of : 
 * A mandatory alpha half deep slice ("A")
@@ -58,6 +60,9 @@ OpenEXR/Id in OFX has been successfully tested on :
 * Nuke 7 windows
 * Nuke 8 windows & linux
 * Nuke 10 windows & linux
+* Nuke 10.5 windows & linux
+* Nuke 11.0 windows & linux
+* Nuke 11.1 windows & linux
 * Natron windows & linux
 * Fusion Studio 8 windows
 
