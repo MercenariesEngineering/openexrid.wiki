@@ -16,9 +16,8 @@ The EXR/Id file is an EXR 2.0 file using deep slices.
 
 The EXR header must contain the following attributes : 
 * "EXRIdVersion" (optional) integer, if present must be 2 or 3
-* "EXRIdNames" string
-** Version 2 : the string array (C strings concatenated with their ending \0) of the object names compressed using zlib deflate.
-** Version 3 : a base64 string (C strings concatenated with a return return carriage character "\n") of the object names compressed using zlib deflate.
+* "EXRIdNames" string, in version 2 : the string array (C strings concatenated with their ending \0) of the object names compressed using zlib deflate.
+* "EXRIdNames" string, in version 3 : a base64 string (C strings concatenated with a return return carriage character "\n") of the object names compressed using zlib deflate.
 
 The deep part is composed of : 
 * A mandatory alpha half deep slice ("A")
